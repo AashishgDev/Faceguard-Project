@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FaceGuard - Face Privacy Protection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">◈</span>
+            FaceGuard
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#workspace">Protect Image</a>
+            <a href="#features">Features</a>
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tag">AI-POWERED PRIVACY PROTECTION</span>
+
+            <h1>
+                Protect Your Face.
+                <span>Protect Your Privacy.</span>
+            </h1>
+
+            <p>
+                Detect human faces and protect personal identity
+                using intelligent face detection and image processing.
+            </p>
+
+            <a href="#workspace" class="primary-btn">
+                Get Started
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace" id="workspace">
+
+        <div class="section-heading">
+            <h2>Face Protection Workspace</h2>
+
+            <p>
+                Upload an image or use your webcam to detect faces.
+            </p>
+        </div>
+
+
+        <!-- TABS -->
+        <div class="tabs">
+
+            <button class="tab-btn active" id="uploadTab">
+                Upload Image
+            </button>
+
+            <button class="tab-btn" id="webcamTab">
+                Live Webcam
+            </button>
+
+        </div>
+
+
+        <!-- UPLOAD PANEL -->
+        <div class="panel" id="uploadPanel">
+
+            <div class="upload-box" id="uploadBox">
+
+                <div class="upload-icon">↑</div>
+
+                <h3>Upload Your Image</h3>
+
+                <p>Choose PNG, JPG, JPEG or WEBP</p>
+
+                <label for="imageInput" class="secondary-btn">
+                    Choose Image
+                </label>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- WEBCAM PANEL -->
+        <div class="panel hidden" id="webcamPanel">
+
+            <div class="camera-container">
+
+                <video
+                    id="video"
+                    autoplay
+                    playsinline
+                    muted>
+                </video>
+
+                <canvas id="cameraCanvas"></canvas>
+
+                <div id="cameraPlaceholder"
+                     class="camera-placeholder">
+
+                    <div class="camera-icon">◎</div>
+
+                    <p>Camera is not started</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="webcam-info">
+
+                <div class="detection-status" id="detectionStatus">
+                    <span class="status-dot"></span>
+                    Camera stopped
+                </div>
+
+                <div class="face-counter">
+                    Faces detected:
+                    <strong id="liveFaceCount">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="camera-buttons">
+
+                <button id="startCamera" class="secondary-btn">
+                    Start Camera
+                </button>
+
+                <button id="capturePhoto"
+                        class="primary-btn"
+                        disabled>
+                    Capture Photo
+                </button>
+
+                <button id="stopCamera"
+                        class="secondary-btn"
+                        disabled>
+                    Stop Camera
+                </button>
+
+            </div>
+
+            <p class="camera-note">
+                Allow camera permission when your browser asks.
+                Face detection runs while the camera is active.
+            </p>
+
+        </div>
+
+
+        <!-- SELECTED IMAGE -->
+        <section id="selectedSection" class="selected-section hidden">
+
+            <div class="section-heading">
+                <h2>Selected Image</h2>
+                <p>Review your image before protecting faces.</p>
+            </div>
+
+            <div class="preview-card">
+
+                <img id="selectedPreview"
+                     alt="Selected image preview">
+
+                <button id="removeImage" class="remove-btn">
+                    Remove Image
+                </button>
+
+            </div>
+
+
+            <div class="protection-options">
+
+                <label for="method">
+                    Select Protection Method
+                </label>
+
+                <select id="method">
+
+                    <option value="blur">
+                        Gaussian Blur
+                    </option>
+
+                    <option value="pixelate">
+                        Pixelation
+                    </option>
+
+                </select>
+
+                <button id="protectButton" class="primary-btn">
+                    Protect Faces
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- MESSAGE -->
+        <div id="message" class="message hidden"></div>
+
+        <div id="loading" class="loading hidden">
+            Processing image...
+        </div>
+
+
+        <!-- RESULT -->
+        <section id="resultSection" class="result-section hidden">
+
+            <div class="section-heading">
+                <h2>Protection Result</h2>
+                <p>Your processed image is ready.</p>
+            </div>
+
+            <div class="result-info">
+
+                <div class="info-card">
+                    <span>Faces Detected</span>
+                    <strong id="faceCount">0</strong>
+                </div>
+
+                <div class="info-card">
+                    <span>Protection Method</span>
+                    <strong id="methodResult">Blur</strong>
+                </div>
+
+            </div>
+
+
+            <div class="result-image-card">
+
+                <h3>Protected Image</h3>
+
+                <img id="resultImage"
+                     alt="Protected image">
+
+                <a id="downloadButton"
+                   class="primary-btn"
+                   download="faceguard_protected.png">
+                    Download Protected Image
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+
+        <div class="section-heading">
+            <h2>FaceGuard Features</h2>
+            <p>Simple tools for protecting personal privacy.</p>
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">◉</div>
+                <h3>Face Detection</h3>
+                <p>
+                    Detect human faces using OpenCV Haar Cascade.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon">▦</div>
+                <h3>Face Pixelation</h3>
+                <p>
+                    Pixelate detected faces to make identities
+                    harder to recognize.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon">◌</div>
+                <h3>Gaussian Blur</h3>
+                <p>
+                    Apply blur to detected face regions.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon">⌁</div>
+                <h3>Live Detection</h3>
+                <p>
+                    Detect faces in real time using your webcam.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>FaceGuard</h3>
+
+        <p>
+            Smart Face Privacy Protection using OpenCV and Flask.
+        </p>
+
+        <p class="copyright">
+            © 2026 FaceGuard. All rights reserved.
+        </p>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

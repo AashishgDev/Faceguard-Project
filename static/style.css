@@ -1,0 +1,541 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 72px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #101a35;
+    color: white;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    color: #54d6c8;
+    margin-right: 8px;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.navbar nav a:hover {
+    color: #54d6c8;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 390px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #101a35, #173e67);
+    color: white;
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.tag {
+    color: #54d6c8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #54d6c8;
+}
+
+.hero p {
+    max-width: 600px;
+    color: #d7e1ee;
+    margin-bottom: 25px;
+}
+
+
+/* BUTTONS */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #19b9a8;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #119989;
+}
+
+.secondary-btn {
+    background: #e8eef7;
+    color: #172033;
+}
+
+.secondary-btn:hover {
+    background: #d5e0ef;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* WORKSPACE */
+
+.workspace {
+    max-width: 1100px;
+    width: 90%;
+    margin: 65px auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #64748b;
+}
+
+
+/* TABS */
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    cursor: pointer;
+    background: #e6ebf3;
+    color: #26344d;
+    font-weight: bold;
+}
+
+.tab-btn.active {
+    background: #172f55;
+    color: white;
+}
+
+
+/* PANELS */
+
+.panel,
+.selected-section,
+.result-section {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 5px 25px rgba(20, 35, 60, 0.07);
+}
+
+
+/* UPLOAD */
+
+.upload-box {
+    min-height: 260px;
+    border: 2px dashed #aabbd0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 45px;
+    color: #19b9a8;
+}
+
+.upload-box p {
+    color: #64748b;
+}
+
+
+/* WEBCAM */
+
+.camera-container {
+    width: 100%;
+    max-width: 720px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #101827;
+    aspect-ratio: 16 / 9;
+}
+
+.camera-container video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#cameraCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    background: #101827;
+    text-align: center;
+}
+
+.camera-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+    color: #54d6c8;
+}
+
+.webcam-info {
+    max-width: 720px;
+    margin: 18px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.detection-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #94a3b8;
+}
+
+.detection-status.running .status-dot {
+    background: #16b981;
+    box-shadow: 0 0 8px #16b981;
+}
+
+.face-counter {
+    background: #e9f8f5;
+    color: #11675e;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 14px;
+}
+
+.camera-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.camera-note {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+
+/* SELECTED IMAGE */
+
+.selected-section {
+    margin-top: 35px;
+}
+
+.preview-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.preview-card img {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+.remove-btn {
+    border: none;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 7px;
+    padding: 9px 16px;
+    cursor: pointer;
+}
+
+.protection-options {
+    max-width: 450px;
+    margin: 25px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.protection-options label {
+    font-weight: bold;
+}
+
+.protection-options select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+
+/* MESSAGES */
+
+.message {
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.loading {
+    margin-top: 20px;
+    text-align: center;
+    color: #147f75;
+    font-weight: bold;
+}
+
+
+/* RESULTS */
+
+.result-section {
+    margin-top: 35px;
+}
+
+.result-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.info-card {
+    min-width: 170px;
+    padding: 18px;
+    border-radius: 10px;
+    background: #edf8f7;
+    text-align: center;
+}
+
+.info-card span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.info-card strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 23px;
+}
+
+.result-image-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.result-image-card img {
+    max-width: 100%;
+    max-height: 500px;
+    border-radius: 10px;
+}
+
+
+/* FEATURES */
+
+.features {
+    padding: 65px 8%;
+    background: #edf2f8;
+}
+
+.feature-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(20, 35, 60, 0.05);
+}
+
+.feature-icon {
+    font-size: 35px;
+    color: #19b9a8;
+}
+
+.feature-card h3 {
+    margin: 10px 0;
+}
+
+.feature-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 35px 15px;
+    background: #101a35;
+    color: white;
+    text-align: center;
+}
+
+footer p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.copyright {
+    margin-top: 12px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navbar nav {
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 60px 7%;
+    }
+
+    .panel,
+    .selected-section,
+    .result-section {
+        padding: 18px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .webcam-info {
+        flex-direction: column;
+    }
+}
